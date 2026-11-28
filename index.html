@@ -3,96 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Short-Link Studio</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <h1>Short-Link Studio</h1>
-    <p>URL Shortening & Bot-Traffic Analytics</p>
+<header class="header">
+    <div>
+        <h1>Short-Link Studio</h1>
+        <p>URL Shortening & Traffic Analytics</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="link-manager.html">Link Manager</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="bot-analysis.html">Bot Analysis</a>
+    </nav>
 </header>
+
 
 <main>
 
     <!-- CREATE LINK -->
-    <section class="create-section">
+    <section class="card create-section">
+
         <h2>Create Short Link</h2>
 
-        <input
-            type="url"
-            id="longUrl"
-            placeholder="Enter your long URL"
-        >
+        <p class="section-description">
+            Create a short, shareable link with an optional custom alias and expiry date.
+        </p>
 
-        <input
-            type="text"
-            id="customAlias"
-            placeholder="Custom alias (optional)"
-        >
+        <div class="form-group">
 
-        <input
-            type="date"
-            id="expiryDate"
-        >
+            <label for="longUrl">Destination URL</label>
 
-        <button onclick="createShortLink()">
+            <input
+                type="url"
+                id="longUrl"
+                placeholder="https://example.com/your-long-url"
+            >
+
+        </div>
+
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="customAlias">
+                    Custom Alias
+                    <span>(optional)</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="customAlias"
+                    placeholder="my-link"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="expiryDate">
+                    Expiry Date
+                    <span>(optional)</span>
+                </label>
+
+                <input
+                    type="datetime-local"
+                    id="expiryDate"
+                >
+
+            </div>
+
+        </div>
+
+
+        <button class="primary-btn" onclick="createShortLink()">
             Generate Short Link
         </button>
 
-        <p id="result"></p>
+
+        <div id="result" class="result"></div>
+
     </section>
 
-    <!-- LINK MANAGEMENT -->
-    <section class="links-section">
-        <div class="section-header">
-            <h2>Your Links</h2>
-            <span id="linkCount">0 Links</span>
+
+
+    <!-- LINKS -->
+    <section class="card">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Your Links</h2>
+                <p class="section-description">
+                    Manage the short links created in this browser.
+                </p>
+            </div>
+
+            <span id="linkCount" class="count-badge">
+                0 links
+            </span>
+
         </div>
+
 
         <div id="linkList">
-            <p>No links created yet.</p>
+            <div class="empty-state">
+                <h3>No links created yet</h3>
+                <p>Create your first short link above.</p>
+            </div>
         </div>
+
     </section>
 
+
+
     <!-- ANALYTICS -->
-    <section class="analytics">
-        <h2>Traffic Analytics</h2>
+    <section class="card">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Traffic Overview</h2>
+
+                <p class="section-description">
+                    Traffic statistics collected by the short-link system.
+                </p>
+            </div>
+
+            <button
+                class="secondary-btn"
+                onclick="simulateTraffic()"
+            >
+                Simulate Incoming Traffic
+            </button>
+
+        </div>
+
 
         <div class="stats">
 
-            <div>
-                <h3 id="totalClicks">0</h3>
-                <p>Total Clicks</p>
+            <div class="stat-card">
+                <div class="stat-value" id="totalClicks">0</div>
+                <div class="stat-label">Total Clicks</div>
             </div>
 
-            <div>
-                <h3 id="humanClicks">0</h3>
-                <p>Human Traffic</p>
+
+            <div class="stat-card human">
+                <div class="stat-value" id="humanClicks">0</div>
+                <div class="stat-label">Human Traffic</div>
             </div>
 
-            <div>
-                <h3 id="botClicks">0</h3>
-                <p>Bot Traffic</p>
+
+            <div class="stat-card bot">
+                <div class="stat-value" id="botClicks">0</div>
+                <div class="stat-label">Bot Traffic</div>
             </div>
 
         </div>
-
-        <button
-            id="simulateButton"
-            onclick="simulateTraffic()"
-        >
-            Simulate Incoming Traffic
-        </button>
 
     </section>
 
 </main>
 
+
 <footer>
-    <p>Mini Project | Batch 1 | GLA University</p>
+    <p>Short-Link Studio | Batch 1 | GLA University</p>
 </footer>
+
 
 <script src="script.js"></script>
 
