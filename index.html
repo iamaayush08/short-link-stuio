@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,63 +6,95 @@
     <title>Short-Link Studio</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>Short-Link Studio</h1>
-        <p>URL Shortening & Bot-Traffic Analytics</p>
-    </header>
+<header>
+    <h1>Short-Link Studio</h1>
+    <p>URL Shortening & Bot-Traffic Analytics</p>
+</header>
 
-    <main>
-        <section class="create-section">
-            <h2>Create Short Link</h2>
+<main>
 
-            <input type="url" id="longUrl"
-                placeholder="Enter your long URL">
+    <!-- CREATE LINK -->
+    <section class="create-section">
+        <h2>Create Short Link</h2>
 
-            <input type="text" id="customAlias"
-                placeholder="Custom alias (optional)">
+        <input
+            type="url"
+            id="longUrl"
+            placeholder="Enter your long URL"
+        >
 
-            <button onclick="createShortLink()">
-                Generate Short Link
-            </button>
+        <input
+            type="text"
+            id="customAlias"
+            placeholder="Custom alias (optional)"
+        >
 
-            <p id="result"></p>
-        </section>
+        <input
+            type="date"
+            id="expiryDate"
+        >
 
-        <section class="links-section">
+        <button onclick="createShortLink()">
+            Generate Short Link
+        </button>
+
+        <p id="result"></p>
+    </section>
+
+    <!-- LINK MANAGEMENT -->
+    <section class="links-section">
+        <div class="section-header">
             <h2>Your Links</h2>
-            <div id="linkList">
-                <p>No links created yet.</p>
+            <span id="linkCount">0 Links</span>
+        </div>
+
+        <div id="linkList">
+            <p>No links created yet.</p>
+        </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="analytics">
+        <h2>Traffic Analytics</h2>
+
+        <div class="stats">
+
+            <div>
+                <h3 id="totalClicks">0</h3>
+                <p>Total Clicks</p>
             </div>
-        </section>
 
-        <section class="analytics">
-            <h2>Traffic Analytics</h2>
-
-            <div class="stats">
-                <div>
-                    <h3 id="totalClicks">0</h3>
-                    <p>Total Clicks</p>
-                </div>
-
-                <div>
-                    <h3 id="humanClicks">0</h3>
-                    <p>Human Traffic</p>
-                </div>
-
-                <div>
-                    <h3 id="botClicks">0</h3>
-                    <p>Bot Traffic</p>
-                </div>
+            <div>
+                <h3 id="humanClicks">0</h3>
+                <p>Human Traffic</p>
             </div>
-        </section>
-    </main>
 
-    <footer>
-        <p>Mini Project | Batch 1 | GLA University</p>
-    </footer>
+            <div>
+                <h3 id="botClicks">0</h3>
+                <p>Bot Traffic</p>
+            </div>
 
-    <script src="script.js"></script>
+        </div>
+
+        <button
+            id="simulateButton"
+            onclick="simulateTraffic()"
+        >
+            Simulate Incoming Traffic
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Mini Project | Batch 1 | GLA University</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
