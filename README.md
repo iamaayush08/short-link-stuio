@@ -1,34 +1,114 @@
 # Short-Link Creation & Bot-Traffic Analytics Studio
 
-**Mini Project – GLA University | Batch 1 | Section 3BA**
+A frontend web application for creating, managing, and analyzing shortened links with simulated human and bot traffic detection.
 
 ## Project Overview
-A web-based application that combines URL shortening with bot-traffic analytics.
 
-Users can generate short links from long URLs, customize aliases, manage destination URLs and expiry rules, and monitor incoming clicks.
+The Short-Link Creation & Bot-Traffic Analytics Studio provides a simple dashboard for generating short links and monitoring their usage.
 
-The application uses a transparent, rule-based heuristic to classify simulated traffic as human or bot based on click intervals, request frequency, user-agent patterns and referrer consistency.
+The application allows users to:
 
-## Technology Stack
-- Frontend: HTML, CSS, JavaScript, React.js
-- Backend: Node.js / Express.js
-- Database: MongoDB / MySQL
-- Visualization: Chart.js / D3.js
-- Version Control: Git & GitHub
+- Create shortened links from long URLs
+- Create custom aliases
+- Set link expiry dates
+- Manage existing shortened links
+- Copy generated short links
+- Track link clicks
+- Simulate incoming traffic
+- Classify traffic as human or bot
+- View traffic analytics
+- Analyze potential bot activity
 
-## Team Members
-- Shani – Research & Presentation
-- Aayush Kumar Singh – Backend Development & API
-- Akhilesh Yadav – Frontend Development
-- Animish Gupta – UI/UX Design & Data Visualization
-- Arpit Yadav – Testing & Documentation
+All project data is stored locally in the browser using `localStorage`.
 
-## Project Status
-Initial repository setup and project documentation.
+---
 
-## Planned Modules
-1. Short-code generation
-2. Link management
-3. Bot-detection heuristic
-4. Simulated traffic generation
-5. Analytics dashboard
+## Features
+
+### Short-Link Creation
+
+Users can enter a long URL and generate a unique short code.
+
+The application also supports:
+
+- Custom aliases
+- URL validation
+- Expiry dates
+- Automatic short-code generation
+- Copying generated links
+
+### Link Management
+
+The Link Manager provides functionality for managing created links.
+
+Users can:
+
+- Search links
+- Sort links
+- View click counts
+- Edit links
+- Delete links
+- Check active and expired links
+
+### Traffic Analytics
+
+The Analytics section displays:
+
+- Total clicks
+- Human traffic
+- Bot traffic
+- Human traffic percentage
+- Bot traffic percentage
+- Active links
+- Per-link click performance
+
+### Bot Traffic Analysis
+
+The Bot Analysis section evaluates simulated traffic using several signals.
+
+The system considers:
+
+- Request interval
+- Request frequency
+- User-agent information
+- Referrer availability
+
+Based on these signals, traffic is classified as either human or bot.
+
+---
+
+## Technology Used
+
+The project is implemented using:
+
+- HTML5
+- CSS3
+- JavaScript
+- Browser Local Storage
+
+No backend server or database is required for the current implementation.
+
+---
+
+## Project Structure
+
+```text
+short-link-studio/
+│
+├── index.html
+├── style.css
+├── script.js
+│
+├── link-manager.html
+├── link-manager.css
+├── link-manager.js
+│
+├── analytics.html
+├── analytics.css
+├── analytics.js
+│
+├── bot-analysis.html
+├── bot-analysis.css
+├── bot-analysis.js
+│
+└── README.md
