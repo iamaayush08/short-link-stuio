@@ -92,7 +92,7 @@ No backend server or database is required for the current implementation.
 
 ## Project Structure
 
-```text
+
 short-link-studio/
 │
 ├── index.html
@@ -112,3 +112,5 @@ short-link-studio/
 ├── bot-analysis.js
 │
 └── README.md
+
+<!-- GitHub Pages deployment refresh -->
