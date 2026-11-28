@@ -1,0 +1,99 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Manager - Short-Link Studio</title>
+    <link rel="stylesheet" href="link-manager.css">
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Link Manager</h1>
+        <p>Manage all generated short links</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="bot-analysis.html">Bot Analysis</a>
+    </nav>
+</header>
+
+
+<main>
+
+    <section class="toolbar">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search links..."
+        >
+
+        <select id="sortSelect">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="clicks">Most Clicks</option>
+            <option value="leastClicks">Least Clicks</option>
+        </select>
+
+        <button onclick="refreshLinks()">
+            Refresh
+        </button>
+
+    </section>
+
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <h2 id="totalLinks">0</h2>
+            <p>Total Links</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="activeLinks">0</h2>
+            <p>Active Links</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="expiredLinks">0</h2>
+            <p>Expired Links</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="totalClicks">0</h2>
+            <p>Total Clicks</p>
+        </div>
+
+    </section>
+
+
+    <section class="links-section">
+
+        <div class="section-title">
+            <h2>All Short Links</h2>
+            <span id="linkCount">0 links</span>
+        </div>
+
+        <div id="linkList"></div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>Short-Link Studio | Batch 1 | GLA University</p>
+</footer>
+
+
+<script src="link-manager.js"></script>
+
+</body>
+</html>
