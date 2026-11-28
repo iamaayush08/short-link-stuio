@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Short-Link Studio</title>
+    <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Short-Link Studio</div>
+
+    <nav>
+        <a href="index.html">Create Link</a>
+        <a href="link-manager.html">Link Manager</a>
+        <a href="analytics.html" class="active">Analytics</a>
+        <a href="bot-analysis.html">Bot Analysis</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <div>
+            <h1>Traffic Analytics</h1>
+            <p>Monitor clicks and understand human vs bot traffic.</p>
+        </div>
+
+        <button onclick="refreshAnalytics()">Refresh Data</button>
+    </section>
+
+    <!-- Overall Statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">Total Clicks</span>
+            <h2 id="totalClicks">0</h2>
+            <p>All recorded traffic</p>
+        </div>
+
+        <div class="stat-card human">
+            <span class="stat-label">Human Traffic</span>
+            <h2 id="humanClicks">0</h2>
+            <p id="humanPercentage">0%</p>
+        </div>
+
+        <div class="stat-card bot">
+            <span class="stat-label">Bot Traffic</span>
+            <h2 id="botClicks">0</h2>
+            <p id="botPercentage">0%</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Active Links</span>
+            <h2 id="activeLinks">0</h2>
+            <p>Currently usable links</p>
+        </div>
+
+    </section>
+
+    <!-- Traffic Distribution -->
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Traffic Distribution</h2>
+                <p>Human and bot traffic comparison</p>
+            </div>
+        </div>
+
+        <div class="traffic-chart">
+
+            <div class="chart-item">
+                <div class="chart-label">
+                    <span>Human Traffic</span>
+                    <strong id="humanBarValue">0%</strong>
+                </div>
+
+                <div class="bar-background">
+                    <div id="humanBar" class="bar human-bar"></div>
+                </div>
+            </div>
+
+            <div class="chart-item">
+                <div class="chart-label">
+                    <span>Bot Traffic</span>
+                    <strong id="botBarValue">0%</strong>
+                </div>
+
+                <div class="bar-background">
+                    <div id="botBar" class="bar bot-bar"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Link Performance -->
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Link Performance</h2>
+                <p>Click activity for every shortened link</p>
+            </div>
+        </div>
+
+        <div id="linkAnalytics" class="link-analytics"></div>
+    </section>
+
+    <!-- Traffic Insights -->
+    <section class="panel insights">
+        <div class="panel-header">
+            <div>
+                <h2>Traffic Insights</h2>
+                <p>Quick summary of your current traffic</p>
+            </div>
+        </div>
+
+        <div id="insightsContent"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Short-Link Creation & Bot-Traffic Analytics Studio</p>
+</footer>
+
+<script src="analytics.js"></script>
+
+</body>
+</html>
